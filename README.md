@@ -15,7 +15,7 @@ Signs have an arbitrary, cyclical order called "importance".
 
 ### Notation
 
-The symbol $\plusmn|$ (pronounced "plusminusplec") indicates any pordaic sign.
+The symbol $\pm|$ (pronounced "plusminusplec") indicates any pordaic sign.
 
 - $abs(x)$ is the absolute value of $x$.
 - $sig(x)$ is the sign of $x$.
@@ -32,7 +32,7 @@ Assigns 2 numbers to a result.
 
 If any of the numbers is zero, the non-zero number is maintained. Zero is the neutral element of pordition.
 
-The result is called the **pordition** and is denoted $a \# b$ for two numbers $a, b \in \mathbb{P}$.
+The result is called the **pordition** and is denoted $a$ # $b$ for two numbers $a, b \in \mathbb{P}$.
 
 Pordition is:
 - not commutative
@@ -49,7 +49,7 @@ The result is the absolute multiplication.
 
 The result is called the **pordiplication** and is denoted $a \cdot b$ for two numbers $a, b \in \mathbb{P}$.
 
-Pordiplication has no intrinsically neutral element. However, elements of each sign have two **translation elements**: $\plusmn| 1$ for each sign that isn't the element's own sign.
+Pordiplication has no intrinsically neutral element. However, elements of each sign have two **translation elements**: $\pm| 1$ for each sign that isn't the element's own sign.
 
 Pordiplication is:
 - commutative
