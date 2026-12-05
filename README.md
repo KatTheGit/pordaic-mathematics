@@ -1,10 +1,10 @@
 # Pordaic Mathematics
 
-A pordaic number, denoted $\mathbb{P}$, has an absolute (signless) value which can be any nonzero real number ($\in \R^+_*$), and has an assigned sign: positive ($+$), negative ($-$) or pleccative ( $|$ ).
+A pordaic number, denoted $\mathbb{P}$, has an absolute (signless) value which can be any nonzero real number ($\in \mathbb{R}^+_*$), and has an assigned sign: positive ($+$), negative ($-$) or pleccative ( $|$ ).
 
-- positives: $]0, +\infin]$
-- negatives: $]0, -\infin]$
-- pleccatives: $]0, |\infin]$
+- positives: $]0, +\infty]$
+- negatives: $]0, -\infty]$
+- pleccatives: $]0, |\infty]$
 
 $0$ has no sign.
 
