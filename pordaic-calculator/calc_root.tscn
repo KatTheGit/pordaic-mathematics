@@ -1,0 +1,461 @@
+[gd_scene format=3 uid="uid://bn8kmkff3gsfx"]
+
+[ext_resource type="Script" uid="uid://du8sxo6waapst" path="res://calc.gd" id="1_oxc6u"]
+[ext_resource type="FontFile" uid="uid://dflcgrkjs7c8j" path="res://assets/LiberationSans-Regular-Edited.ttf" id="2_aoscj"]
+
+[sub_resource type="Gradient" id="Gradient_oxc6u"]
+offsets = PackedFloat32Array(0, 0.996732)
+colors = PackedColorArray(0.21960784, 0.21960784, 0.21960784, 1, 0.21806103, 0.21806103, 0.21806103, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_oxc6u"]
+gradient = SubResource("Gradient_oxc6u")
+fill_from = Vector2(0, 1)
+
+[node name="CalcRoot" type="Node2D" unique_id=1292654654 node_paths=PackedStringArray("button_container", "calc_label", "result_label")]
+script = ExtResource("1_oxc6u")
+button_container = NodePath("CanvasLayer/GridContainer")
+calc_label = NodePath("CanvasLayer/CalcInterface/CalcLabel")
+result_label = NodePath("CanvasLayer/CalcInterface/ResultLabel")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=651070804]
+follow_viewport_enabled = true
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=616051066]
+offset_left = 25.0
+offset_top = 20.0
+offset_right = 280.0
+offset_bottom = 106.0
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 62
+text = "Pordaic"
+
+[node name="CalcInterface" type="Control" parent="CanvasLayer" unique_id=1510094962]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -540.0
+offset_top = -1581.0
+offset_right = 540.0
+offset_bottom = -1224.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/CalcInterface" unique_id=1529560562]
+z_index = -1
+layout_mode = 0
+offset_left = 59.0
+offset_top = 156.0
+offset_right = 1021.0
+offset_bottom = 324.0
+color = Color(0.10980392, 0.10980392, 0.10980392, 1)
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/CalcInterface/ColorRect" unique_id=1149088266]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 5.0
+offset_right = 957.0
+offset_bottom = 163.0
+color = Color(0.23537052, 0.23537052, 0.23537052, 1)
+
+[node name="CalcLabel" type="Label" parent="CanvasLayer/CalcInterface" unique_id=254723288]
+z_as_relative = false
+custom_maximum_size = Vector2(900, -1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.0
+offset_top = 156.0
+offset_right = 450.0
+offset_bottom = 324.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 93
+text = "+2 # (-4 * |3)"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="ResultLabel" type="Label" parent="CanvasLayer/CalcInterface" unique_id=1789587847]
+custom_maximum_size = Vector2(900, 150)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.0
+offset_top = 14.0
+offset_right = 450.0
+offset_bottom = 145.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.846616, 0.846616, 0.8466159, 1)
+theme_override_colors/font_outline_color = Color(0.093160845, 0.093160845, 0.09316083, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 66
+text = "= -5"
+horizontal_alignment = 2
+vertical_alignment = 2
+clip_text = true
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer" unique_id=827245657]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -514.0
+offset_top = -1139.0
+offset_right = 514.0
+offset_bottom = -111.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/h_separation = 7
+theme_override_constants/v_separation = 7
+columns = 5
+
+[node name="Button1" type="Button" parent="CanvasLayer/GridContainer" unique_id=474029196]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_colors/icon_pressed_color = Color(0.599604, 0.5996036, 0.5996038, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 85
+toggle_mode = true
+text = "1"
+icon = SubResource("GradientTexture2D_oxc6u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Button2" type="Button" parent="CanvasLayer/GridContainer" unique_id=222300389]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_colors/icon_pressed_color = Color(0.599604, 0.5996036, 0.5996038, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 85
+toggle_mode = true
+text = "2"
+icon = SubResource("GradientTexture2D_oxc6u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Button3" type="Button" parent="CanvasLayer/GridContainer" unique_id=1124166963]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_colors/icon_pressed_color = Color(0.599604, 0.5996036, 0.5996038, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 85
+toggle_mode = true
+text = "3"
+icon = SubResource("GradientTexture2D_oxc6u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Button+" type="Button" parent="CanvasLayer/GridContainer" unique_id=1376959828]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7416667, 0.5, 1)
+theme_override_colors/icon_pressed_color = Color(0.599604, 0.5996036, 0.5996038, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 85
+toggle_mode = true
+text = "+"
+icon = SubResource("GradientTexture2D_oxc6u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Button#" type="Button" parent="CanvasLayer/GridContainer" unique_id=969747148]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.972549, 0.67058825, 1)
+theme_override_colors/font_disabled_color = Color(1, 0.972549, 0.67058825, 1)
+theme_override_colors/icon_pressed_color = Color(0.599604, 0.5996036, 0.5996038, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 85
+toggle_mode = true
+text = "#"
+icon = SubResource("GradientTexture2D_oxc6u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Button4" type="Button" parent="CanvasLayer/GridContainer" unique_id=1367334697]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_colors/icon_pressed_color = Color(0.599604, 0.5996036, 0.5996038, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 85
+toggle_mode = true
+text = "4"
+icon = SubResource("GradientTexture2D_oxc6u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Button5" type="Button" parent="CanvasLayer/GridContainer" unique_id=150397100]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_colors/icon_pressed_color = Color(0.599604, 0.5996036, 0.5996038, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 85
+toggle_mode = true
+text = "5"
+icon = SubResource("GradientTexture2D_oxc6u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Button6" type="Button" parent="CanvasLayer/GridContainer" unique_id=329047231]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_colors/icon_pressed_color = Color(0.599604, 0.5996036, 0.5996038, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 85
+toggle_mode = true
+text = "6"
+icon = SubResource("GradientTexture2D_oxc6u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Button-" type="Button" parent="CanvasLayer/GridContainer" unique_id=486952344]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7416667, 0.5, 1)
+theme_override_colors/icon_pressed_color = Color(0.599604, 0.5996036, 0.5996038, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 85
+toggle_mode = true
+text = "-"
+icon = SubResource("GradientTexture2D_oxc6u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Button*" type="Button" parent="CanvasLayer/GridContainer" unique_id=866362787]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.972549, 0.67058825, 1)
+theme_override_colors/font_disabled_color = Color(1, 0.972549, 0.67058825, 1)
+theme_override_colors/icon_pressed_color = Color(0.599604, 0.5996036, 0.5996038, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 85
+toggle_mode = true
+text = "*"
+icon = SubResource("GradientTexture2D_oxc6u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Button7" type="Button" parent="CanvasLayer/GridContainer" unique_id=1730987331]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_colors/icon_pressed_color = Color(0.599604, 0.5996036, 0.5996038, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 85
+toggle_mode = true
+text = "7"
+icon = SubResource("GradientTexture2D_oxc6u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Button8" type="Button" parent="CanvasLayer/GridContainer" unique_id=1312983254]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_colors/icon_pressed_color = Color(0.599604, 0.5996036, 0.5996038, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 85
+toggle_mode = true
+text = "8"
+icon = SubResource("GradientTexture2D_oxc6u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Button9" type="Button" parent="CanvasLayer/GridContainer" unique_id=1275607574]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_colors/icon_pressed_color = Color(0.599604, 0.5996036, 0.5996038, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 85
+toggle_mode = true
+text = "9"
+icon = SubResource("GradientTexture2D_oxc6u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Button|" type="Button" parent="CanvasLayer/GridContainer" unique_id=851066890]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7416667, 0.5, 1)
+theme_override_colors/icon_pressed_color = Color(0.599604, 0.5996036, 0.5996038, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 85
+toggle_mode = true
+text = "|"
+icon = SubResource("GradientTexture2D_oxc6u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Buttondiv" type="Button" parent="CanvasLayer/GridContainer" unique_id=1825144733]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.972549, 0.67058825, 1)
+theme_override_colors/font_disabled_color = Color(0.54, 0.52515, 0.3618, 1)
+theme_override_colors/icon_pressed_color = Color(0.599604, 0.5996036, 0.5996038, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 85
+toggle_mode = true
+text = "/"
+icon = SubResource("GradientTexture2D_oxc6u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Button00" type="Button" parent="CanvasLayer/GridContainer" unique_id=1594171543]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_colors/icon_pressed_color = Color(0.599604, 0.5996036, 0.5996038, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 85
+toggle_mode = true
+text = "00"
+icon = SubResource("GradientTexture2D_oxc6u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Button0" type="Button" parent="CanvasLayer/GridContainer" unique_id=364296782]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_colors/icon_pressed_color = Color(0.599604, 0.5996036, 0.5996038, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 85
+toggle_mode = true
+text = "0"
+icon = SubResource("GradientTexture2D_oxc6u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Buttondot" type="Button" parent="CanvasLayer/GridContainer" unique_id=636170428]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_colors/icon_pressed_color = Color(0.599604, 0.5996036, 0.5996038, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 85
+toggle_mode = true
+text = "."
+icon = SubResource("GradientTexture2D_oxc6u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="ButtonUNUSED" type="Button" parent="CanvasLayer/GridContainer" unique_id=1824166793]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_colors/icon_pressed_color = Color(0.599604, 0.5996036, 0.5996038, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 85
+disabled = true
+toggle_mode = true
+icon = SubResource("GradientTexture2D_oxc6u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Button^" type="Button" parent="CanvasLayer/GridContainer" unique_id=70080273]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.972549, 0.67058825, 1)
+theme_override_colors/font_disabled_color = Color(0.54, 0.52515, 0.3618, 1)
+theme_override_colors/icon_pressed_color = Color(0.599604, 0.5996036, 0.5996038, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 85
+disabled = true
+toggle_mode = true
+text = "^"
+icon = SubResource("GradientTexture2D_oxc6u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="ButtonCA" type="Button" parent="CanvasLayer/GridContainer" unique_id=899176570]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 1, 0.9125, 1)
+theme_override_colors/icon_pressed_color = Color(0.599604, 0.5996036, 0.5996038, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 75
+toggle_mode = true
+text = "CA"
+icon = SubResource("GradientTexture2D_oxc6u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="ButtonCE" type="Button" parent="CanvasLayer/GridContainer" unique_id=954716769]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 1, 0.9125, 1)
+theme_override_colors/icon_pressed_color = Color(0.599604, 0.5996036, 0.5996038, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 75
+toggle_mode = true
+text = "CE"
+icon = SubResource("GradientTexture2D_oxc6u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Button(" type="Button" parent="CanvasLayer/GridContainer" unique_id=584608900]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7526667, 1, 0.72, 1)
+theme_override_colors/icon_pressed_color = Color(0.599604, 0.5996036, 0.5996038, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 79
+toggle_mode = true
+text = "("
+icon = SubResource("GradientTexture2D_oxc6u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Button)" type="Button" parent="CanvasLayer/GridContainer" unique_id=1477602326]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7526667, 1, 0.72, 1)
+theme_override_colors/icon_pressed_color = Color(0.599604, 0.5996036, 0.5996038, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 79
+toggle_mode = true
+text = ")"
+icon = SubResource("GradientTexture2D_oxc6u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Button=" type="Button" parent="CanvasLayer/GridContainer" unique_id=1967380435]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 1, 0.9125, 1)
+theme_override_colors/icon_pressed_color = Color(0.599604, 0.5996036, 0.5996038, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_aoscj")
+theme_override_font_sizes/font_size = 125
+toggle_mode = true
+text = "="
+icon = SubResource("GradientTexture2D_oxc6u")
+icon_alignment = 1
+expand_icon = true

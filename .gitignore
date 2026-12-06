@@ -1,0 +1,4 @@
+# Godot 4+ specific ignores
+pordaic-calculator/.godot
+pordaic-calculator/android
+pordaic-calculator/target
