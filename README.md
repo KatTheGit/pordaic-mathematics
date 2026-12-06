@@ -69,10 +69,23 @@ Pordiplication is:
 
 Same as pordiplication but the second number's absolute value is its inverse.
 
+### Pordpower
+
+Assigns 2 numbers to a result, denoted $a^b$, where $a$ is called the base and $b$ the exponent.
+
+The absolute value depends on the sign:
+  - If the sign of the base is the same as that of the exponent, the absolute value is $a^b$ as defined in the reals.
+  - If the sign of the exponent is more important than that of the base, the absolute value is $b^a$ as defined in the reals.
+  - If the sign of the base is more important than that of the exponent, the absolute value is $\frac{1}{a^b}$ as defined in the reals.
+
+The sign of the result is either
+- If both numbers are of the same sign, the result is of the same sign.
+- If they are of two different signs, the third sign is used.
+
 ## Design Justifications
 
 It is impossible to create a system faithful to the "positive, negative, pleccative" meme within the rules of real arithmetics, so I created this weird system instead.
 
-The reason there isn't there a simple substraction operation for two numbers of the same sign (or addition for that matter) is because substraction implies addition of an opposite which implies numbers smaller than 0, which is not possible within-sign. Reducing the size of a pordaic number requires a pordition with another sign and a pordiplication by a translation element of that sign.
+The reason there isn't there a simple substraction operation (or addition for that matter) is because substraction implies addition of an opposite which implies numbers smaller than 0, which is not possible within-sign or with 3 signs. Reducing the size of a pordaic number requires a pordition with another sign and a pordiplication by a translation element of that sign. Any attempted definition within the reals can only be unfaithful as to not break commutativity and associativity.
 
-Commutativity and associativity are not important as they rely on the original definitions of real arithmetics which are not at all compatible with the way the 3-sign system was defined. In consequence pordaic numbers should not be thought of similarly to real numbers, although they contain one.
+Commutativity and associativity are not as important in this system as they rely on the original definitions of real arithmetics which are not at all compatible with the way the 3-sign system was defined. In consequence pordaic numbers should not be thought of similarly to real numbers, although they contain one.

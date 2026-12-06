@@ -4,17 +4,47 @@ extends Node2D
 @export var calc_label: Label
 @export var result_label: Label
 @export var audio_stream_player: AudioStreamPlayer2D
+@export var rich_calc_label: RichTextLabel
+@export var color_button: Button
 
 enum Sig {POSITIVE, PLECCATIVE, NEGATIVE, ERROR}
+const number_chars: Array[String] = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", ".", "-", "+", "|"]
+
 
 # string displayed on the calculator's "screen"
 var displayed_string = ""
+
+var previous_displayed_strings: Array[String] = []
 
 func _ready() -> void:
 	audio_stream_player.stream = preload("res://assets/heavy_keypress.wav")
 
 func _process(_delta: float) -> void:
 	calc_label.text = displayed_string
+	
+	# is this implementation pure poo? the answer is pleccative 1.
+	var colored_displayed_string = "";
+	for charac in displayed_string:
+		#if number_chars.has(charac):
+		#	rich_calc_label.text += "[color=]"
+		if ["#", "*", "/", "^"].has(charac):
+			colored_displayed_string += "[color=fff8ab]"
+			colored_displayed_string += charac
+			colored_displayed_string += "[/color]"
+		elif ["+", "-", "|"].has(charac):
+			colored_displayed_string += "[color=ffbd80]"
+			colored_displayed_string += charac
+			colored_displayed_string += "[/color]"
+		elif ["(", ")"].has(charac):
+			colored_displayed_string += "[color=c0ffb8]"
+			colored_displayed_string += charac
+			colored_displayed_string += "[/color]"
+		else:
+			colored_displayed_string += charac
+	
+	rich_calc_label.text = colored_displayed_string
+	
+	
 	result_label.text = ""
 	if len(displayed_string) > 0:
 		result_label.text = "= "
@@ -50,8 +80,8 @@ func _process(_delta: float) -> void:
 			
 			var button_char = child.name.replace("Button", "")
 			if button_char == "=":
-				print("calculate")
 				if len(displayed_string) > 0:
+					previous_displayed_strings.append(displayed_string)
 					displayed_string = calculate_expression(displayed_string)
 				else:
 					displayed_string = ""
@@ -60,12 +90,21 @@ func _process(_delta: float) -> void:
 				displayed_string += "."
 			elif button_char == "div":
 				displayed_string += " / "
+			elif button_char == "^":
+				displayed_string += " ^ "
 			elif button_char == "#":
 				displayed_string += " # "
 			elif button_char == "*":
 				displayed_string += " * "
 			elif button_char == "CA":
 				displayed_string = ""
+			elif button_char == "undo":
+				if len(previous_displayed_strings) > 0:
+					# last one
+					displayed_string = previous_displayed_strings[-1]
+					previous_displayed_strings.remove_at(len(previous_displayed_strings)-1)
+				else:
+					displayed_string = ""
 			elif button_char == "CE":
 				if len(displayed_string) > 0:
 					if displayed_string[-1] == " ":
@@ -80,7 +119,6 @@ func calculate_expression(expression: String) -> String:
 	# tokenize
 	expression = expression.remove_chars(" ")
 	var token_list: Array[String] = [""]
-	var number_chars: Array[String] = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", ".", "-", "+", "|"]
 	# iterate through characters
 	for charac in expression:
 		# if it's part of a number
@@ -172,7 +210,96 @@ func recursive_parse(list: Array[String]) -> Array[String]:
 		for element in parsed_inner_list:
 			list.insert(opening_bracket_index, element)
 
+
+
+	# handle pordpower (exponentiation)
 	
+	while list.has("^"):
+		# find a "^"
+		var pordpower_index = -1
+		for index in len(list):
+			var element = list[index]
+			# we found a pordpower
+			if element == "^":
+				# this is an error.
+				if index == 0 or index == len(list)-1:
+					return ["error"]
+					
+				pordpower_index = index
+				break
+		
+		var num_1_token = list[pordpower_index-1]
+		var num_2_token = list[pordpower_index+1]
+		
+		# our pordaic numbers to pordpower.
+		var num_1 = parse_pordaic_string(num_1_token)
+		var num_2 = parse_pordaic_string(num_2_token)
+		
+		if num_1[0] == Sig.ERROR or num_2[0] == Sig.ERROR:
+			return ["error"]
+		
+		# calculate absolute value
+
+		var absolute_value = 0.0
+		var sign_1 = num_1[0]
+		var sign_2 = num_2[0]
+
+		if sign_1 == sign_2:
+			absolute_value = num_1[1] ** num_2[1]
+			
+		if sign_1 == Sig.POSITIVE and sign_2 == Sig.NEGATIVE:
+			absolute_value = 1.0 / (num_1[1] ** num_2[1])
+		if sign_1 == Sig.POSITIVE and sign_2 == Sig.PLECCATIVE:
+			absolute_value = num_2[1] ** num_1[1]
+		if sign_1 == Sig.NEGATIVE and sign_2 == Sig.POSITIVE:
+			absolute_value = num_2[1] ** num_1[1]
+		if sign_1 == Sig.NEGATIVE and sign_2 == Sig.PLECCATIVE:
+			absolute_value = 1.0 / (num_1[1] ** num_2[1])
+		if sign_1 == Sig.PLECCATIVE and sign_2 == Sig.POSITIVE:
+			absolute_value = 1.0 / (num_1[1] ** num_2[1])
+		if sign_1 == Sig.PLECCATIVE and sign_2 == Sig.NEGATIVE:
+			absolute_value = num_2[1] ** num_1[1]
+		
+		# calculate sign
+		var num_sign: Sig
+		
+		if num_1[0] == num_2[0]:
+			# if the two signs are the same...
+			num_sign = num_1[0]
+		else:
+			# if the two signs are different...
+			# assign the third sign
+			num_sign = 0 as Sig
+			while num_sign == num_1[0] or num_sign == num_2[0]:
+				# find the third sign by incrementing until we are
+				# equal to neither of the two signs.
+				num_sign = (num_sign as int + 1) as Sig
+		
+		# if a zero is involved
+		
+		# if the base is zero
+		if num_1[1] == 0.0:
+			# the result should always be 0.
+			absolute_value = 0.0
+			num_sign = Sig.POSITIVE
+		# if the exponent is zero
+		if num_2[1] == 0.0:
+			# the result should always be 1
+			absolute_value = 1.0
+			num_sign = num_1[0]
+			# however do make the sign positive if it's 0^0
+			if num_1[1] == 0.0: num_sign = Sig.POSITIVE
+		
+		var resulting_num_as_str: String = sig_to_str(num_sign) + str(absolute_value)
+		
+		# remove the pordpower from the list
+		for _x in 3: list.remove_at(pordpower_index-1)
+		
+		# insert the new value
+		list.insert(pordpower_index-1, resulting_num_as_str)
+
+
+
 	# handle pordiplication (multiplication)
 	
 	while list.has("*") or list.has("/"):
@@ -355,6 +482,15 @@ func animate_button(button: Button):
 	button.call_deferred("add_theme_color_override", "icon_normal_color", Color8(0.2, 0.2, 0.2, 1.0))
 	await get_tree().create_timer(0.3).timeout
 	button.call_deferred("remove_theme_color_override","icon_normal_color")
+
+
+
+
+func _on_color_button_toggled(toggled_on: bool) -> void:
+	calc_label.visible = !toggled_on
+	rich_calc_label.visible = toggled_on
 	
-	
-	
+	# workaround for android devices.
+	color_button.release_focus()
+	color_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	color_button.mouse_filter = Control.MOUSE_FILTER_STOP
