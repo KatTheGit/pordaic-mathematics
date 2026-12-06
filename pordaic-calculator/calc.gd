@@ -3,17 +3,15 @@ extends Node2D
 @export var button_container: GridContainer
 @export var calc_label: Label
 @export var result_label: Label
+@export var audio_stream_player: AudioStreamPlayer2D
 
 enum Sig {POSITIVE, PLECCATIVE, NEGATIVE, ERROR}
 
+# string displayed on the calculator's "screen"
 var displayed_string = ""
 
 func _ready() -> void:
-	# testing
-	#print("RESULT: ", calculate_expression("(+1 # -2) * |3 # (+4 * (-5))"))
-	#print(parse_pordaic_string("-1123.22"))
-	
-	pass
+	audio_stream_player.stream = preload("res://assets/heavy_keypress.wav")
 
 func _process(_delta: float) -> void:
 	calc_label.text = displayed_string
@@ -24,11 +22,27 @@ func _process(_delta: float) -> void:
 	for child: Button in button_container.get_children():
 		
 		if child.button_pressed:
+			print("press")
 			child.button_pressed = false
 			# workaround for android devices.
 			child.release_focus()
 			child.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			child.mouse_filter = Control.MOUSE_FILTER_STOP
+			
+			# animation
+			# is this stupid? yes. do i care? uhhhhhhh no
+			var thread: Thread = Thread.new()
+			thread.start(animate_button.bind(child))
+			
+			# play silly sound
+			audio_stream_player.play()
+			var index = child.get_index() # from 0 to 24
+			var index_normalized: float = float(index) / 24.0 # from 0 to 1
+			var index_normalized_centered = index_normalized - 0.5 # from -0.5 to 0.5
+			#var rng = RandomNumberGenerator.new()
+			#var random_pitch = rng.randf_range(0.9, 1.1)
+			var pitch = 1.0 + 0.1 * index_normalized_centered
+			audio_stream_player.pitch_scale = pitch
 			
 			# if error is displayed, remove it.
 			if displayed_string == "error":
@@ -53,9 +67,10 @@ func _process(_delta: float) -> void:
 			elif button_char == "CA":
 				displayed_string = ""
 			elif button_char == "CE":
-				if displayed_string[-1] == " ":
-					displayed_string = displayed_string.left(displayed_string.length() -2)
-				displayed_string = displayed_string.left(displayed_string.length() -1)
+				if len(displayed_string) > 0:
+					if displayed_string[-1] == " ":
+						displayed_string = displayed_string.left(displayed_string.length() -2)
+					displayed_string = displayed_string.left(displayed_string.length() -1)
 			else:
 				displayed_string += button_char
 
@@ -63,7 +78,6 @@ func _process(_delta: float) -> void:
 # parses a pordaic mathematical expression and calculates it
 func calculate_expression(expression: String) -> String:
 	# tokenize
-	print(expression)
 	expression = expression.remove_chars(" ")
 	var token_list: Array[String] = [""]
 	var number_chars: Array[String] = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", ".", "-", "+", "|"]
@@ -80,12 +94,10 @@ func calculate_expression(expression: String) -> String:
 	# remove all artefacts from our shitty tokenizer
 	while token_list.has(""):
 		token_list.erase("")
-	
-	# list is now tokenized.
-	print(token_list)
+	# list is now tokenized
 	
 	# safety check
-	
+	# arguably no longer necessary
 	var open_bracket_count = 0
 	var closed_bracket_count = 0
 	for element in token_list:
@@ -107,17 +119,8 @@ func calculate_expression(expression: String) -> String:
 
 
 
-
 # recursively parses and calculates the result of a tokenized
 # pordaic mathematical expression.
-
-
-# order of operations:
-# - inside of brackets
-# - pordiplication (mult)
-# - pordition (add)
-
-# algorithm:
 
 # look for the first open bracket until none are left.
 	# find its closing bracket, and call self on the expression within.
@@ -127,8 +130,6 @@ func calculate_expression(expression: String) -> String:
 	# calculate the pordiplications.
 # in order, look for porditions until none are left
 	# calculate the pordition
-	
-
 func recursive_parse(list: Array[String]) -> Array[String]:
 	
 	# handle brackets
@@ -153,8 +154,8 @@ func recursive_parse(list: Array[String]) -> Array[String]:
 					closing_bracket_index = index
 					break
 					
-		#print(opening_bracket_index)
-		#print(closing_bracket_index)
+		if opening_bracket_index == -1 or closing_bracket_index == -1:
+			return ["error"]
 		
 		# get the new list of the tokenized expression that is inside the brackets
 		var inner_list = list.slice(opening_bracket_index+1, closing_bracket_index)
@@ -171,15 +172,11 @@ func recursive_parse(list: Array[String]) -> Array[String]:
 		for element in parsed_inner_list:
 			list.insert(opening_bracket_index, element)
 
-		print("after bracketcode iteration: ", list)
-		
-		
+	
 	# handle pordiplication (multiplication)
 	
 	while list.has("*") or list.has("/"):
 		# find a "*"
-		print("mulcode: ", list)
-		
 		var pordiplication_index = -1
 		for index in len(list):
 			var element = list[index]
@@ -198,8 +195,6 @@ func recursive_parse(list: Array[String]) -> Array[String]:
 		# our pordaic numbers to pordiply.
 		var num_1 = parse_pordaic_string(num_1_token)
 		var num_2 = parse_pordaic_string(num_2_token)
-		
-		print("* numbers:", num_1, num_2)
 		
 		if num_1[0] == Sig.ERROR or num_2[0] == Sig.ERROR:
 			return ["error"]
@@ -238,8 +233,6 @@ func recursive_parse(list: Array[String]) -> Array[String]:
 		
 		# insert the new value
 		list.insert(pordiplication_index-1, resulting_num_as_str)
-		
-		#print("after pordiplication iteration: ", list)
 		
 		
 	# handle pordition (addition)
@@ -321,14 +314,7 @@ func recursive_parse(list: Array[String]) -> Array[String]:
 		# insert the new value
 		list.insert(pordition_index-1, string_result)
 	
-		print("after sumcode iteration: ", list)
-	
-	
-	
 	return list
-
-
-
 
 
 
@@ -362,3 +348,13 @@ func sig_to_str(num_sign: Sig) -> String:
 	if num_sign == Sig.NEGATIVE: return "-"
 	if num_sign == Sig.PLECCATIVE: return "|"
 	else: return "ERROR"
+
+
+func animate_button(button: Button):
+	var previous_color: Color = Color8(1.0, 1.0, 1.0, 1.0)
+	button.call_deferred("add_theme_color_override", "icon_normal_color", Color8(0.2, 0.2, 0.2, 1.0))
+	await get_tree().create_timer(0.3).timeout
+	button.call_deferred("remove_theme_color_override","icon_normal_color")
+	
+	
+	
